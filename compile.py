@@ -105,7 +105,7 @@ def uploadCompiledFile():
     with open(fileName, 'rb') as f:
         print(f'{Fore.YELLOW}Uploading file...')
         resp = requests.post(
-            'https://anonfile.com/api/upload', files={'file': f}).json()
+            'https://api.anonfile.com/upload', files={'file': f}).json()
 
         if resp.get('status'):
             url = fileName + ' - ' + resp['data']['file']['url']['short']
