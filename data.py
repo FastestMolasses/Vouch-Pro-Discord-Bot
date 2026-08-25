@@ -88,7 +88,22 @@ def isFileEmpty(fileName: str) -> bool:
 
 
 def loadJSON(fileName: str) -> dict:
-    with open(getFileName(fileName), 'r') as f:
+    path = getFileName(fileName)
+    if not os.path.exists(path):
+        if fileName == DATABASE_FILENAME:
+            defaultData = {
+                'Masters': [],
+                'Staff': [],
+                'Blacklist': [],
+                'PendingVouches': [],
+                'VouchCount': 0,
+                'NoNotificationIDs': [],
+                'Users': []
+            }
+            saveJSON(fileName, defaultData)
+            return defaultData
+        saveJSON(fileName, {})
+    with open(path, 'r') as f:
         return json.load(f)
 
 
